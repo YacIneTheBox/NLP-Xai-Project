@@ -1,0 +1,35 @@
+# Requirements for NLP Fake News Detection & XAI Project (Python 3.11 compatible)
+#
+# Note on PyTorch CUDA support:
+#   On Linux, standard PyPI provides CUDA wheels for PyTorch, or you can install
+#   explicit CUDA wheels if your environment defaults to CPU-only PyTorch:
+#     pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   (Replace cu128 with cu124 if your NVIDIA driver requires CUDA 12.4.)
+
+# Core data & classical ML
+numpy>=1.26,<2.3
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.6
+joblib>=1.4
+
+# Deep Learning & Transformers (Member 2 — A4 & A5)
+torch>=2.5
+transformers>=4.46
+datasets>=3.0
+accelerate>=1.0
+safetensors>=0.4
+tokenizers>=0.20
+sentencepiece>=0.2
+tqdm>=4.66
+
+# Explainability / XAI (Member 3 — B1, Member 4 — B3, M2 contract verification)
+lime>=0.2.0.1
+eli5>=0.16.0
+
+# Visualization, Notebooks & Testing
+matplotlib>=3.9
+seaborn>=0.13
+jupyter>=1.1
+ipykernel>=6.29
+pytest>=8.3
