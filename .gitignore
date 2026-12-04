@@ -235,4 +235,5 @@ checkpoints/
 *.joblib
 *.pkl
 roadmap_*.docx
+.~lock.*
 
