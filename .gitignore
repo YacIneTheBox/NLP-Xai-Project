@@ -236,4 +236,6 @@ checkpoints/
 *.pkl
 roadmap_*.docx
 .~lock.*
+*.zip
+Member2_Revision_Guide_NLP_XAI.pdf
 

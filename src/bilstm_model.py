@@ -1,6 +1,7 @@
 """BiLSTM classifier with pretrained GloVe embeddings for Task A4 (Mini-Step 3)."""
 
 import copy
+import json
 from pathlib import Path
 import random
 import sys
@@ -136,6 +137,29 @@ class BiLSTMClassifier:
                 logits = self.net(pad_batch(seqs).to(self.device))
                 probs.append(torch.softmax(logits, dim=-1).cpu().numpy())
         return np.vstack(probs).astype(np.float32)
+
+    def save(self, save_dir: str | Path) -> None:
+        """Save weights, vocabulary, and hyperparameters for M3/M4 reuse."""
+        assert self.net is not None, "Call fit() before save()."
+        out = Path(save_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        torch.save(self.net.state_dict(), out / "weights.pt")
+        (out / "vocab.json").write_text(json.dumps(self.vocab), encoding="utf-8")
+        cfg = {k: getattr(self, k) for k in (
+            "num_classes", "embed_dim", "hidden_dim", "max_len", "freeze", "lr", "batch_size", "epochs", "seed"
+        )}
+        (out / "config.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+    @classmethod
+    def load(cls, save_dir: str | Path) -> "BiLSTMClassifier":
+        """Reload a saved BiLSTMClassifier without retraining."""
+        src = Path(save_dir)
+        clf = cls(**json.loads((src / "config.json").read_text(encoding="utf-8")))
+        clf.vocab = json.loads((src / "vocab.json").read_text(encoding="utf-8"))
+        clf.net = BiLSTMNet(len(clf.vocab), clf.embed_dim, clf.hidden_dim, clf.num_classes, freeze=clf.freeze).to(clf.device)
+        clf.net.load_state_dict(torch.load(src / "weights.pt", map_location=clf.device, weights_only=True))
+        clf.net.eval()
+        return clf
 
 
 if __name__ == "__main__":
