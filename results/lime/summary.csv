@@ -1,0 +1,11 @@
+example,index,true,pred,text,lime_vs_exact_top6,words_kept_5seeds_2000,jaccard_2000,words_kept_5seeds_500,jaccard_500
+1,913,1,1,Says Hillary Clintons State Department blocked investigation into Orlando killers mosque.,6,4,0.8,4,0.8
+2,120,1,1,Delaware Democratic Senate candidate Chris Coons thought that a 911 call should be taxed.,5,5,1.0,5,1.0
+3,1044,1,1,"Say Matt Wand cut Troutdale police, created a slush fund for himself.",6,5,1.0,5,1.0
+4,1067,0,0,"""98 percent of small businesses make less than $250,000"" and would not see a tax increase under Barack Obama's plan.",6,5,1.0,5,1.0
+5,153,0,0,About 1 percent of all the gun sellers are responsible for more than half of the guns that are used in crimes.,5,5,1.0,5,1.0
+6,217,1,0,What president has the worst record on female labor force participation? Barack Obama.,6,5,1.0,5,1.0
+7,107,1,0,"The Taliban has been there for years and years, I mean, hundreds of thousands of years.",6,5,1.0,5,1.0
+8,1225,0,1,"Says he brought 1,200 jobs to Texas by moving his factories here from China.",5,5,1.0,4,0.8
+9,929,0,1,There has never been a panther attack in the history of Florida.,6,5,1.0,5,1.0
+10,953,0,1,Measures taken by my administration have saved taxpayers $1 billion.,6,5,1.0,5,1.0
