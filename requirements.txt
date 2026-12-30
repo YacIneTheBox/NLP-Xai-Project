@@ -10,8 +10,13 @@
 numpy>=1.26,<2.3
 pandas>=2.2
 scipy>=1.13
-scikit-learn>=1.6
+scikit-learn==1.9.1  # version used to save models/*.joblib
 joblib>=1.4
+
+# Text preprocessing (Member 1 — A2)
+# then run: python -m spacy download en_core_web_sm
+spacy>=3.8
+nltk>=3.9
 
 # Deep Learning & Transformers (Member 2 — A4 & A5)
 torch>=2.5
