@@ -29,15 +29,16 @@ LIAR_BINARY = {
 
 
 def load_liar(liar_dir: str = "Datasets/LIAR", binary: bool = False):
-    """Load official LIAR splits (prefers M1's exported data/*.csv when available)."""
+    """Load official LIAR splits (prefers M1's exported CSVs when available)."""
     label_map = LIAR_BINARY if binary else LIAR_6CLASS
-    if Path("data/liar_train.csv").exists():
-        splits = []
-        for split in ("train", "val", "test"):
-            raw = pd.read_csv(f"data/liar_{split}.csv")
-            labels = raw["fake"].astype(int) if binary else raw["label"].str.strip().map(label_map).astype(int)
-            splits.append(pd.DataFrame({"text": raw["statement"].fillna("").astype(str).str.strip(), "label": labels}))
-        return splits[0], splits[1], splits[2]
+    for split_dir in ("data", "Datasets/official_m1"):
+        if (Path(split_dir) / "liar_train.csv").exists():
+            splits = []
+            for split in ("train", "val", "test"):
+                raw = pd.read_csv(Path(split_dir) / f"liar_{split}.csv")
+                labels = raw["fake"].astype(int) if binary else raw["label"].str.strip().map(label_map).astype(int)
+                splits.append(pd.DataFrame({"text": raw["statement"].fillna("").astype(str).str.strip(), "label": labels}))
+            return splits[0], splits[1], splits[2]
 
     base = Path(liar_dir)
     splits = []
@@ -55,13 +56,14 @@ def load_liar(liar_dir: str = "Datasets/LIAR", binary: bool = False):
 
 
 def load_welfake(csv_path: str = "Datasets/WELFake_Dataset.csv", seed: int = SEED):
-    """Load WELFake splits (prefers M1's data/*.csv.gz, else deduplicates and splits 70/15/15)."""
-    if Path("data/welfake_train.csv.gz").exists():
-        splits = []
-        for split in ("train", "val", "test"):
-            raw = pd.read_csv(f"data/welfake_{split}.csv.gz")
-            splits.append(pd.DataFrame({"text": raw["content"].fillna("").astype(str).str.strip(), "label": raw["label"].astype(int)}))
-        return splits[0], splits[1], splits[2]
+    """Load WELFake splits (prefers M1's exported CSVs, else deduplicates and splits 70/15/15)."""
+    for split_dir in ("data", "Datasets/official_m1"):
+        if (Path(split_dir) / "welfake_train.csv.gz").exists():
+            splits = []
+            for split in ("train", "val", "test"):
+                raw = pd.read_csv(Path(split_dir) / f"welfake_{split}.csv.gz")
+                splits.append(pd.DataFrame({"text": raw["content"].fillna("").astype(str).str.strip(), "label": raw["label"].astype(int)}))
+            return splits[0], splits[1], splits[2]
 
     raw = pd.read_csv(csv_path, usecols=["title", "text", "label"])
     title = raw["title"].fillna("").astype(str).str.strip()

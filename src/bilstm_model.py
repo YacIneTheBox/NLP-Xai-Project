@@ -138,6 +138,10 @@ class BiLSTMClassifier:
                 probs.append(torch.softmax(logits, dim=-1).cpu().numpy())
         return np.vstack(probs).astype(np.float32)
 
+    def predict(self, texts, batch_size: int = 128) -> np.ndarray:
+        """Return predicted class IDs for compatibility with M3 evaluation/robustness scripts."""
+        return np.argmax(self.predict_proba(texts, batch_size=batch_size), axis=1)
+
     def save(self, save_dir: str | Path) -> None:
         """Save weights, vocabulary, and hyperparameters for M3/M4 reuse."""
         assert self.net is not None, "Call fit() before save()."

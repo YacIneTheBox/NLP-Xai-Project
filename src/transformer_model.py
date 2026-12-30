@@ -169,6 +169,10 @@ class TransformerClassifier:
         doc_probs /= np.bincount(doc_ids_arr, minlength=len(text_list))[:, None]
         return doc_probs.astype(np.float32)
 
+    def predict(self, texts, batch_size: int = 64) -> np.ndarray:
+        """Return predicted class IDs for compatibility with M3 evaluation/robustness scripts."""
+        return np.argmax(self.predict_proba(texts, batch_size=batch_size), axis=1)
+
     def save(self, save_dir: str | Path) -> None:
         assert self.model is not None and self.tokenizer is not None, "Call fit() before save()."
         out = Path(save_dir)
