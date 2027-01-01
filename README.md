@@ -1,95 +1,79 @@
-# Detecting Fake News with NLP & Explainable AI
+# Fake News Detection with NLP and Explainable AI
 
-This project compares short political statements (**LIAR**) and full news articles (**WELFake**) from classical TF-IDF baselines up to GloVe BiLSTM and fine-tuned DistilBERT models, then audits model behavior with LIME and ELI5.
+Group project for the NLP and Explainable AI courses (PGE4 INI).
 
-Every binary model uses the unified polarity **`0 = real`, `1 = fake`** and fixed random seed **`SEED = 42`**. On WELFake, Kaggle's description reverses the labels, whereas inspecting the articles shows Reuters wire stories carry label `0`. Binary LIAR maps `pants-fire`, `false`, and `barely-true` to `1`, and `half-true`, `mostly-true`, and `true` to `0`.
+We train fake news classifiers on short political statements (**LIAR**) and full news articles (**WELFake**), progressing from TF-IDF baselines to GloVe BiLSTM and fine-tuned DistilBERT models. We then audit them with LIME and ELI5 to test whether high scores reflect veracity or dataset shortcuts (source names, punctuation, speaker).
 
-## Team Ownership
+## Team and Repository Layout
 
 | Member | Tasks | Scope | Key files |
 | --- | --- | --- | --- |
-| **M1** | A1-A3 | EDA, leakage and artifact audit, preprocessing ablation, frozen splits, TF-IDF baselines | `a.ipynb`, `data/`, `models/*.joblib` |
+| **M1** | A1-A3 | EDA, leakage and artifact checks, preprocessing ablation, frozen splits, TF-IDF baselines, cross-dataset test | `a.ipynb`, `data/`, `models/*.joblib` |
 | **M2** | A4-A5, XAI contract | Vocab/OOV and GloVe BiLSTM, long-doc strategies (`>512` tokens), fp16 DistilBERT, `predict_proba` interface | `src/data_loader.py`, `src/embeddings.py`, `src/bilstm_model.py`, `src/long_docs.py`, `src/transformer_model.py`, `src/models_neural.py`, `src/run_m2_experiments.py`, `results/m2_*` |
-| **M3** | A6-A7, B1 | Unified metrics, GloVe mean-pooling MLP, robustness perturbations, multi-seed LIME stability | `src/evaluate.py`, `src/static_embeddings.py`, `src/robustness.py`, `src/explain_lime.py`, `results/p3_*`, `results/lime/` |
-| **M4** | B3, XAI audit | ELI5 analyses (`show_weights`, cross-model, `show_prediction`, word and char `TextExplainer` with fidelity scores, `PermutationImportance` on `credit-history`, cross-dataset comparison) and final XAI notebook | Final ELI5 audit & repo integration |
-
-## Repository Structure
+| **M3** | A6-A7, B1 | Unified metrics, averaged GloVe MLP, robustness perturbations, multi-seed LIME stability | `src/evaluate.py`, `src/static_embeddings.py`, `src/robustness.py`, `src/explain_lime.py`, `results/p3_*`, `results/lime/` |
+| **M4** | B3, XAI audit | ELI5 analyses (`show_weights`, cross-model, `show_prediction`, word and char `TextExplainer`, `PermutationImportance` on `credit-history`, cross-dataset) and final XAI notebook | Final ELI5 audit and repo integration |
 
 ```text
 .
-├── a.ipynb                     # M1: EDA, preprocessing ablation, TF-IDF baselines (A1-A3)
-├── data/                       # Frozen official splits tracked via M1/M3 branches
+├── a.ipynb                     # M1: EDA, preprocessing ablation, classical models, cross-dataset test
+├── data/                       # Frozen official splits used by all scripts
 ├── Datasets/                   # Raw datasets (local only, gitignored)
 ├── embeddings/                 # Pretrained glove.6B.100d.txt (local only, gitignored)
 ├── models/
-│   ├── *.joblib                # Classical M1/M3 pipelines (tracked on M1/M3 branches)
+│   ├── *.joblib                # Classical M1/M3 pipelines (tracked in git)
 │   └── <model_name>/           # Heavy M2 PyTorch/HF checkpoints (gitignored)
 ├── results/
-│   ├── m2_evaluation.csv       # M2 test metrics on official splits (12 binary metrics)
-│   ├── m2_robustness.csv       # M2 robustness under 4 perturbations
-│   ├── m2_test_predictions.csv # M2 per-sample predicted probabilities on test splits
-│   ├── m2_benchmarks.json      # Training time, VRAM, inference ms/doc, ablation, XAI check
+│   ├── m2_*.csv / .json        # M2 metrics, robustness, test predictions, benchmarks
 │   ├── p3_*.csv                # M3 evaluation, robustness, and GloVe-MLP results
 │   └── lime/                   # M3 LIME HTML reports, summary.csv, words.csv, notes
-├── src/                        # Shared data, neural models, evaluation, robustness, LIME
+├── src/                        # Shared loaders, neural models, evaluation, robustness, LIME
 └── requirements.txt
 ```
 
-## Datasets, Official Splits & Known Pitfalls
+## Data and Pitfalls
 
-| Dataset | Type | Official splits (train / val / test) | Key findings |
-| --- | --- | --- | --- |
-| **LIAR** | Political statements (~18 words) | `10,269 / 1,284 / 1,283` | Parse TSV files with `csv.QUOTE_NONE` to handle unclosed quotes. The 5 `credit-history` columns count the current statement in 99-100% of rows; a Random Forest using only those 5 counters reaches `0.7093` Macro-F1 without reading text, so main models train in text-only mode. |
-| **WELFake** | Full news articles | `49,646 / 6,206 / 6,206` (`62,058` unique from `72,134` raw) | Deduplicated before splitting. `51.4%` exceed 512 DistilBERT subword tokens. Strong collection artifacts appear: `(Reuters)` in `60.7%` of real vs `0.0%` of fake articles, `Featured image` (`20.0%`), `VIDEO` (`16.2%`), and uppercase titles (`43%` vs `1%`). |
+- **LIAR**: `10,269 / 1,284 / 1,283` official train/val/test splits (~12,800 short political statements with metadata, parsed with `csv.QUOTE_NONE` to handle unclosed quotes). Binary label: `pants-fire`, `false`, and `barely-true` map to `1` (fake); `half-true`, `mostly-true`, and `true` map to `0` (real).
+- **WELFake**: `72,134` raw rows reduced to `62,058` unique articles after deduplicating before the 80/10/10 split (`49,646 / 6,206 / 6,206`), with `51.4%` exceeding 512 DistilBERT subword tokens. Kaggle's description reverses the labels, while inspecting the articles shows `(Reuters)` appears in `60.7%` of label `0` rows vs `0.0%` of label `1` rows.
 
-Neural scripts preserve original casing and punctuation so BiLSTM and Transformer models can use stylistic signals and ELI5 character-level audits remain intact.
+Every file uses **`0 = real`, `1 = fake`** and fixed seed **`SEED = 42`**. Official frozen splits live in `data/`. Raw data files (`Datasets/LIAR/*.tsv` and `Datasets/WELFake_Dataset.csv`, needed only to regenerate `data/` from `a.ipynb`) stay local and gitignored.
 
-## Setup
+## Installation
 
-Python `3.11+` is recommended.
+Python `3.11` or newer is recommended.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/YacIneTheBox/NLP-Xai-Project.git
+cd NLP-Xai-Project
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+python -m spacy download en_core_web_sm
 ```
 
-If PyTorch installs a CPU-only wheel on a CUDA machine, install the matching CUDA wheel:
+If PyTorch installs a CPU-only wheel on a CUDA machine, install the CUDA wheel explicitly:
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cu128
 ```
 
-Optional assets:
+- **GloVe embeddings** (for `src.static_embeddings` and retraining A4 BiLSTM): download `glove.6B.zip` from https://huggingface.co/stanfordnlp/glove and place `glove.6B.100d.txt` in `embeddings/`.
+- **Classical models**: the files in `models/*.joblib` were saved with `scikit-learn==1.9.1`; keep this version to load them.
+- **Pretrained M2 neural checkpoints**: extract `m2_models_for_m4.zip` at the repository root (`unzip m2_models_for_m4.zip`) to restore `models/liar_bilstm/`, `models/liar_distilbert/`, and `models/welfake_distilbert_head_tail/` without retraining.
 
-- **Re-run M1 preprocessing ablation (`a.ipynb`)**: install `nltk` and `spacy`.
-- **Re-train A4 BiLSTM or M3 GloVe-MLP**: place `glove.6B.100d.txt` in `embeddings/glove.6B.100d.txt`.
-- **Load M2 neural checkpoints without retraining**: extract `m2_models_for_m4.zip` at the repository root (`unzip m2_models_for_m4.zip`). This restores `models/liar_bilstm/`, `models/liar_distilbert/`, and `models/welfake_distilbert_head_tail/`.
+## How to Run
 
-## Reproduction Commands
+Run all commands from the root of the repository.
 
-### M1: Data, Ablation & Classical Baselines (A1-A3)
+| Command | What it does |
+| --- | --- |
+| `jupyter notebook a.ipynb` | Data exploration, preprocessing ablation, classical models, cross-dataset test. Creates `data/` and `models/*.joblib` (~15 minutes on CPU) |
+| `python -m src.evaluate` | Metrics of the classical models on the test sets |
+| `python -m src.static_embeddings` | MLP on averaged GloVe vectors (needs GloVe) |
+| `python -m src.robustness` | Typos, negation, paraphrase, source names removed |
+| `python -m src.explain_lime` | LIME on 10 LIAR statements, compared with the exact weights |
+| `python -m src.run_m2_experiments` | BiLSTM and DistilBERT suite (needs GloVe and a GPU; defaults to `--welfake-train 3000` for DistilBERT long-doc ablation, pass `--welfake-train 0` for the full split) |
 
-```bash
-jupyter notebook a.ipynb
-```
-
-### M2: Deep Learning Suite (A4-A5)
-
-Run the full M2 suite on the frozen M1 splits (defaults to a stratified 3,000-article train subset for the WELFake DistilBERT long-document ablation; pass `--welfake-train 0` for the full split):
-
-```bash
-python src/run_m2_experiments.py
-```
-
-Individual M2 module checks:
-
-```bash
-python src/embeddings.py
-python src/long_docs.py
-python src/bilstm_model.py
-python src/transformer_model.py
-```
+Scripts write outputs into `results/`.
 
 ### Shared XAI Inference Contract
 
@@ -105,52 +89,44 @@ welfake_distilbert = TransformerClassifier.load("models/welfake_distilbert_head_
 probs = liar_distilbert.predict_proba(["Some news claim..."])  # shape (1, 2)
 ```
 
-### M3: Unified Evaluation, Robustness & LIME (A6-A7, B1)
+## Main Results
 
-Once the M3 branch (`origin/marie`) is merged:
+Macro-F1 on the official test sets (`SEED = 42`, text only; M2 timings recorded on an `NVIDIA GeForce RTX 3070 Laptop GPU`):
 
-```bash
-python -m src.evaluate
-python -m src.static_embeddings
-python -m src.robustness
-python -m src.explain_lime
-```
+| Model | LIAR Macro-F1 (ROC-AUC) | WELFake Macro-F1 (ROC-AUC) | Notes |
+| --- | ---: | ---: | --- |
+| Majority class | 0.362 (-) | 0.355 (-) | Trivial baseline (M1) |
+| TF-IDF + linear SVM | 0.5991 (0.6614) | 0.9829 (0.9984) | Word TF-IDF (M1/M3) |
+| TF-IDF + Logistic Regression | 0.6001 (0.6602) | 0.9831 (0.9984) | Word TF-IDF (M1/M3) |
+| TF-IDF characters + Logistic Regression | 0.6054 (0.6635) | - | Char n-grams (M1/M3) |
+| Averaged GloVe + MLP | 0.6082 (0.6550) | 0.9278 (0.9808) | Mean GloVe 6B 100d (M3) |
+| GloVe + BiLSTM (frozen) | 0.6100 (0.6528) | 0.9821 (0.9987) | 10.3 s LIAR / 56.7 s WELFake (M2) |
+| GloVe + BiLSTM (fine-tuned) | 0.6159 (0.6587) | **0.9868** (**0.9993**) | 6.5 s LIAR / 56.8 s WELFake (M2) |
+| DistilBERT (fp16) | **0.6422** (**0.6812**) | 0.9807 (0.9986) | 44.3 s LIAR; WELFake uses 3,000 train articles with `head_tail` (M2) |
 
-## Results on Official Splits (`SEED = 42`)
+**WELFake DistilBERT long-doc ablation** (3,000 train articles, evaluated on all 6,206 test articles):
 
-M2 timings below come from an `NVIDIA GeForce RTX 3070 Laptop GPU` (see `results/m2_benchmarks.json`).
+| Strategy | Test Macro-F1 | Train time | Inference / doc |
+| --- | ---: | ---: | ---: |
+| `head` | 0.9814 | 67.9 s | 3.00 ms |
+| `head_tail` (128 + 382 tokens) | 0.9807 | 68.1 s | 3.19 ms |
+| `chunking` (stride 256, max 6) | 0.9683 | 146.9 s | 5.72 ms |
 
-### LIAR Binary (`1,283` test statements)
+On **LIAR 6-class**, fine-tuned BiLSTM reaches `0.2553` Macro-F1 (`6.6 s`) and DistilBERT reaches `0.2689` (`42.8 s`).
 
-| Model | Source | Macro-F1 | ROC-AUC | Train time | Notes |
-| --- | --- | ---: | ---: | ---: | --- |
-| `liar_svm` | M1/M3 | 0.5991 | 0.6614 | - | Word TF-IDF + Linear SVM |
-| `liar_lr` | M1/M3 | 0.6001 | 0.6602 | - | Word TF-IDF + LogReg |
-| `liar_char_lr` | M1/M3 | 0.6054 | 0.6635 | - | Char TF-IDF + LogReg |
-| `liar_glove_mlp` | M3 | 0.6082 | 0.6550 | - | Mean GloVe 6B 100d + MLP (`1.82%` OOV) |
-| `liar_bilstm_frozen` | M2 | 0.6100 | 0.6528 | 10.3 s | `236,546` trainable params |
-| `liar_bilstm` | M2 | 0.6159 | 0.6587 | 6.5 s | Fine-tuned GloVe (`933,146` trainable params) |
-| `liar_distilbert` | M2 | **0.6422** | **0.6812** | 44.3 s | fp16, `1,496` MB peak VRAM |
+Adding speaker, party, and subject metadata raises LIAR Logistic Regression from `0.600` to `0.631`. The `credit-history` columns alone reach `0.709` without reading text, but they already count the current statement (data leakage), so main models remain text-only.
 
-For reference, the leaked `credit-history` Random Forest baseline hits `0.7093` Macro-F1 without text. On **LIAR 6-class**, fine-tuned BiLSTM reaches `0.2553` Macro-F1 (`6.6 s`) and DistilBERT reaches `0.2689` (`42.8 s`).
+**Cross-dataset** (`TF-IDF + Logistic Regression`, Macro-F1):
 
-### WELFake Binary (`6,206` test articles)
+| Trained on | Tested on LIAR | Tested on WELFake |
+| --- | ---: | ---: |
+| LIAR | 0.600 | 0.487 |
+| WELFake | 0.461 | 0.983 |
 
-| Model / Strategy | Source | Macro-F1 | ROC-AUC | Train time | Inference / doc |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `welfake_glove_mlp` | M3 | 0.9278 | 0.9808 | - | - |
-| `welfake_svm` | M1/M3 | 0.9829 | 0.9984 | - | - |
-| `welfake_lr` | M1/M3 | 0.9831 | 0.9984 | - | - |
-| `welfake_bilstm_frozen` | M2 | 0.9821 | 0.9987 | 56.7 s | 0.22 ms |
-| `welfake_bilstm` | M2 | **0.9868** | **0.9993** | 56.8 s | 0.23 ms |
-| `welfake_distilbert` (`head`, 3k train) | M2 | 0.9814 | - | 67.9 s | 3.00 ms |
-| `welfake_distilbert` (`head_tail`, 3k train) | M2 | 0.9807 | 0.9986 | 68.1 s | 3.19 ms |
-| `welfake_distilbert` (`chunking`, 3k train) | M2 | 0.9683 | - | 146.9 s | 5.72 ms |
+Key findings:
 
-`chunking` expands 3,000 training articles into 6,766 chunks, more than doubling runtime while copying the article label onto noisy middle chunks. `head_tail` preserves both the lead and conclusion in a single 512-token pass.
-
-### Robustness & XAI Highlights
-
-- **Source-mark removal on WELFake (`no_source_marks`)**: stripping markers such as `Reuters`, `New York Times`, `Getty`, and `Featured image` drops `welfake_bilstm` from `0.9868` to `0.8729` (`-0.1139`, `11.5%` flips), while `welfake_distilbert` (`head_tail`) drops from `0.9807` to `0.9357` (`-0.0450`, `4.62%` flips). `welfake_lr` shifts from `0.9831` to `0.9795` (`-0.0036`).
-- **LIME stability on `liar_lr` (M3 B1)**: over 10 test sentences and 5 seeds, LIME recovers `5.7 / 6` exact `coef * tfidf` words at `2,000` samples, with mean top-5 Jaccard stability of `0.98` (`2,000` samples) vs `0.96` (`500` samples).
-- **ELI5 contract check on `liar_distilbert` (M2)**: 200 perturbations run in `0.08 s` with surrogate `score = 0.9822` and `mean_KL_divergence = 0.0127` (`0.31 s` with LIME).
+- Very high WELFake scores do not generalize across datasets (`0.983 -> 0.461`).
+- Source-mark removal on WELFake (`no_source_marks`) drops `welfake_bilstm` from `0.9868` to `0.8729` (`-0.1139`, `11.5%` flips) and `welfake_distilbert` (`head_tail`) from `0.9807` to `0.9357` (`-0.0450`, `4.62%` flips). `welfake_lr` moves from `0.9831` to `0.9795` (`-0.0036`).
+- On LIAR, text alone stays limited, with DistilBERT reaching `0.6422`.
+- LIME (10 LIAR statements, 5 seeds) finds `5.7 / 6` exact `coef * tfidf` words at `2,000` samples and keeps `4.9 / 5` top words (mean Jaccard `0.98`) vs `4.8 / 5` (Jaccard `0.96`) at `500` samples.
+- ELI5 `TextExplainer` contract check on `liar_distilbert` runs `200` perturbations in `0.08 s` with `score = 0.9822` and `mean_KL_divergence = 0.0127` (`0.31 s` with LIME).
