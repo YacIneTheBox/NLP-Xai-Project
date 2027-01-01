@@ -1,0 +1,143 @@
+{
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "seed": 42,
+  "liar_binary": {
+    "liar_bilstm_frozen": {
+      "trainable_params": 236546,
+      "best_epoch": 4,
+      "best_val_f1": 0.6315016985948292,
+      "train_time_sec": 10.294470258000047,
+      "test_f1": 0.6099643209511802,
+      "inference_ms_per_doc": 0.030470618862044996
+    },
+    "liar_bilstm": {
+      "trainable_params": 933146,
+      "best_epoch": 2,
+      "best_val_f1": 0.6311256906538747,
+      "train_time_sec": 6.532147367000107,
+      "test_f1": 0.6158776902500674,
+      "inference_ms_per_doc": 0.030688148090454278
+    },
+    "liar_distilbert": {
+      "trainable_params": 66955010,
+      "num_train_chunks": 10269,
+      "best_epoch": 3,
+      "best_val_f1": 0.6290468930468931,
+      "train_time_sec": 44.347190674999865,
+      "peak_vram_mb": 1496.1328125,
+      "test_f1": 0.6422487655009481,
+      "inference_ms_per_doc": 0.36907727513644684
+    }
+  },
+  "liar_6class": {
+    "bilstm_finetuned": {
+      "trainable_params": 935198,
+      "best_epoch": 7,
+      "best_val_f1": 0.2637235284200329,
+      "train_time_sec": 6.637655101999826,
+      "test_f1": 0.25534232918004823,
+      "inference_ms_per_doc": 0.02968624473881505
+    },
+    "distilbert": {
+      "trainable_params": 66958086,
+      "num_train_chunks": 10269,
+      "best_epoch": 2,
+      "best_val_f1": 0.2690356708770362,
+      "train_time_sec": 42.81731345600019,
+      "peak_vram_mb": 1496.1796875,
+      "test_f1": 0.2688597825872277,
+      "inference_ms_per_doc": 0.23439423694461478
+    }
+  },
+  "welfake_binary": {
+    "welfake_bilstm_frozen": {
+      "trainable_params": 236546,
+      "best_epoch": 5,
+      "best_val_f1": 0.9812809040225166,
+      "train_time_sec": 56.70564104499999,
+      "test_f1": 0.9821034452637442,
+      "inference_ms_per_doc": 0.22236026087657526
+    },
+    "welfake_bilstm": {
+      "trainable_params": 2236546,
+      "best_epoch": 4,
+      "best_val_f1": 0.9856638742799098,
+      "train_time_sec": 56.76432786999999,
+      "test_f1": 0.9868019942329909,
+      "inference_ms_per_doc": 0.23185321237513884
+    }
+  },
+  "welfake_ablation": {
+    "head": {
+      "trainable_params": 66955010,
+      "num_train_chunks": 3000,
+      "best_epoch": 2,
+      "best_val_f1": 0.9787835712099123,
+      "train_time_sec": 67.85611443800008,
+      "peak_vram_mb": 2545.00341796875,
+      "test_f1": 0.9814127433225446,
+      "inference_ms_per_doc": 3.002182117144705
+    },
+    "head_tail": {
+      "trainable_params": 66955010,
+      "num_train_chunks": 3000,
+      "best_epoch": 2,
+      "best_val_f1": 0.9757060431217734,
+      "train_time_sec": 68.10025771699998,
+      "peak_vram_mb": 2545.00341796875,
+      "test_f1": 0.9807368476430975,
+      "inference_ms_per_doc": 3.1867885776667704
+    },
+    "chunking": {
+      "trainable_params": 66955010,
+      "num_train_chunks": 6766,
+      "best_epoch": 2,
+      "best_val_f1": 0.9716180930602183,
+      "train_time_sec": 146.9109189579999,
+      "peak_vram_mb": 2545.00341796875,
+      "test_f1": 0.968263984903749,
+      "inference_ms_per_doc": 5.716717663229144
+    }
+  },
+  "xai_check": {
+    "model": "models/liar_distilbert",
+    "lime_samples": 200,
+    "lime_time_sec": 0.31046782299995357,
+    "lime_top_features": [
+      [
+        "U",
+        0.04746876322119048
+      ],
+      [
+        "years",
+        -0.04284588201294805
+      ],
+      [
+        "border",
+        0.042195152563885244
+      ],
+      [
+        "wall",
+        0.04092110184272254
+      ],
+      [
+        "will",
+        0.022893915674240664
+      ]
+    ],
+    "eli5_samples": 200,
+    "eli5_time_sec": 0.08443864399987433,
+    "eli5_score": 0.982189271084239,
+    "eli5_mean_kl_divergence": 0.012699706537795672
+  },
+  "welfake_official_sizes": {
+    "train": 49646,
+    "val": 6206,
+    "test": 6206
+  },
+  "welfake_distilbert_train_sizes": {
+    "train": 3000,
+    "val": 1000,
+    "test": 6206
+  }
+}
