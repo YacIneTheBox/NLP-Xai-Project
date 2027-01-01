@@ -222,18 +222,23 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Project datasets, embeddings, checkpoints, and local docs
+# Raw datasets & embeddings (official frozen splits in data/ stay tracked)
 Datasets/
+Datasets.zip
+WELFake_Dataset.csv
 data/raw/
 embeddings/
-models/
+
+# Heavy neural checkpoints (M1/M3 classical models/*.joblib stay tracked)
+models/*/
 checkpoints/
 *.pt
 *.pth
 *.bin
 *.safetensors
-*.joblib
 *.pkl
+
+# Local archives & working docs
 roadmap_*.docx
 .~lock.*
 *.zip
