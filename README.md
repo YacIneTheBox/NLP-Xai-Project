@@ -10,8 +10,8 @@ We train fake news classifiers on short political statements (**LIAR**) and full
 | --- | --- | --- | --- |
 | **M1** | A1-A3 | EDA, leakage and artifact checks, preprocessing ablation, frozen splits, TF-IDF baselines, cross-dataset test | `a.ipynb`, `data/`, `models/*.joblib` |
 | **M2** | A4-A5, XAI contract | Vocab/OOV and GloVe BiLSTM, long-doc strategies (`>512` tokens), fp16 DistilBERT, `predict_proba` interface | `src/data_loader.py`, `src/embeddings.py`, `src/bilstm_model.py`, `src/long_docs.py`, `src/transformer_model.py`, `src/models_neural.py`, `src/run_m2_experiments.py`, `results/m2_*` |
-| **M3** | A6-A7, B1 | Unified metrics, averaged GloVe MLP, robustness perturbations, multi-seed LIME stability | `src/evaluate.py`, `src/static_embeddings.py`, `src/robustness.py`, `src/explain_lime.py`, `results/p3_*`, `results/lime/` |
-| **M4** | B3, XAI audit | ELI5 analyses (`show_weights`, cross-model, `show_prediction`, word and char `TextExplainer`, `PermutationImportance` on `credit-history`, cross-dataset) and final XAI notebook | Final ELI5 audit and repo integration |
+| **M3** | A6-A7, B1 | Unified metrics, averaged GloVe MLP, robustness perturbations, 30-error analysis, cost/ethics discussion, multi-seed LIME | `src/evaluate.py`, `src/static_embeddings.py`, `src/robustness.py`, `src/explain_lime.py`, `notebooks/02_error_analysis_and_discussion.ipynb`, `results/p3_*`, `results/lime/` |
+| **M4** | B3, XAI audit | ELI5 analyses (`show_weights`, cross-model, `show_prediction`, word and char `TextExplainer`, `PermutationImportance` on `credit-history`, cross-dataset) and final XAI notebook | `notebooks/03_xai_eli5.ipynb`, `results/b3/`, `README.md`, `requirements.txt` |
 
 ```text
 .
@@ -22,7 +22,11 @@ We train fake news classifiers on short political statements (**LIAR**) and full
 ├── models/
 │   ├── *.joblib                # Classical M1/M3 pipelines (tracked in git)
 │   └── <model_name>/           # Heavy M2 PyTorch/HF checkpoints (gitignored)
+├── notebooks/
+│   ├── 02_error_analysis_and_discussion.ipynb  # M3: A6 30-error analysis and A7 cost/limits/ethics
+│   └── 03_xai_eli5.ipynb                       # M4: B3 ELI5 audit and shortcut masking
 ├── results/
+│   ├── b3/                     # M4 ELI5 global, local, black-box, leakage, and shortcut-masking tables
 │   ├── m2_*.csv / .json        # M2 metrics, robustness, test predictions, benchmarks
 │   ├── p3_*.csv                # M3 evaluation, robustness, and GloVe-MLP results
 │   └── lime/                   # M3 LIME HTML reports, summary.csv, words.csv, notes
@@ -71,6 +75,7 @@ Run all commands from the root of the repository.
 | `python -m src.static_embeddings` | MLP on averaged GloVe vectors (needs GloVe) |
 | `python -m src.robustness` | Typos, negation, paraphrase, source names removed |
 | `python -m src.explain_lime` | LIME on 10 LIAR statements, compared with the exact weights |
+| `jupyter notebook notebooks/02_error_analysis_and_discussion.ipynb` | A6 qualitative analysis of 30 shared errors and A7 cost/performance, limits, and ethics discussion |
 | `jupyter notebook notebooks/03_xai_eli5.ipynb` | B3, ELI5: global weights, local explanations, TextExplainer on DistilBERT, metadata, cross-dataset, shortcut masking (about 4 minutes on a laptop; needs `models/liar_distilbert/`, not in git). Tables in `results/b3/` |
 | `python -m src.run_m2_experiments` | BiLSTM and DistilBERT suite (needs GloVe and a GPU; defaults to `--welfake-train 3000` for DistilBERT long-doc ablation, pass `--welfake-train 0` for the full split) |
 
