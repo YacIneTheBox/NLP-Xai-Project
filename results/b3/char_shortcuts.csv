@@ -1,0 +1,9 @@
+test_row,truth,level,mean_KL,score,top 8
+569,fake,words,0.0004,1.0,"['-', ',', '3', 'of', 'to', 'with', 'Image', 'To']"
+569,fake,characters,0.0088,1.0,"[' ', 'h', 'a ', 's', 'ga-', ' r', 'b', 'a']"
+4758,fake,words,0.025,0.9368,"['FOR', 'Up', 'Islamic', 's', 'killed', 'On', 'ISIS', 'Blow']"
+4758,fake,characters,0.0628,0.9539,"['’', 'Up', ' Up', 'Up ', 'FOR', 'mic', ' t', 'to ']"
+2699,real,words,0.0176,0.986,"['Reuters', 'WASHINGTON', 'FBI', 'recently', 'month', 'suspected', 'four', 'knowledge']"
+2699,real,characters,0.0449,0.9694,"['ter', 'Reu', 'ers', 'Re', 'eut', 'ute', 'rs', 'R']"
+2656,real,words,0.0039,1.0,"['.', 'establishment', 's', 'Sen', 'caucuses', 'nomination', 'Marco', ',']"
+2656,real,characters,0.0325,0.9675,"['’', ' is', 'bio', 'd S', 'the', ' to', 'to ', 'I']"

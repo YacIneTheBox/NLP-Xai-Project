@@ -1,0 +1,121 @@
+model,feature,weight,pushes_to,category
+liar_lr,wisconsin,1.901,fake,topic
+liar_lr,rep,1.66,fake,topic
+liar_lr,obamacare,1.549,fake,topic
+liar_lr,walker,1.546,fake,topic
+liar_lr,illegals,1.332,fake,topic
+liar_lr,government,1.329,fake,topic
+liar_lr,obama,1.315,fake,topic
+liar_lr,deciding,1.31,fake,style
+liar_lr,obamas,1.235,fake,topic
+liar_lr,nothing,1.222,fake,style
+liar_lr,care,1.212,fake,topic
+liar_lr,your,1.2,fake,style
+liar_lr,price,1.192,fake,topic
+liar_lr,white,1.185,fake,topic
+liar_lr,cabinet,1.178,fake,topic
+liar_lr,group,1.174,fake,topic
+liar_lr,tom,1.164,fake,topic
+liar_lr,increase,1.163,fake,style
+liar_lr,will,1.161,fake,style
+liar_lr,muslim,1.158,fake,topic
+liar_lr,than,-2.228,real,style
+liar_lr,since,-2.144,real,style
+liar_lr,countries,-2.111,real,topic
+liar_lr,percent,-1.995,real,style
+liar_lr,day,-1.91,real,style
+liar_lr,million,-1.776,real,style
+liar_lr,georgia,-1.722,real,topic
+liar_lr,more,-1.684,real,style
+liar_lr,average,-1.612,real,style
+liar_lr,still,-1.594,real,style
+liar_lr,debt,-1.533,real,topic
+liar_lr,of,-1.497,real,style
+liar_lr,times,-1.471,real,style
+liar_lr,american,-1.423,real,topic
+liar_lr,and,-1.395,real,style
+liar_lr,months,-1.382,real,style
+liar_lr,cut,-1.36,real,topic
+liar_lr,60,-1.355,real,style
+liar_lr,he,-1.327,real,style
+liar_lr,three,-1.298,real,style
+liar_char_lr,car,1.011,fake,topic
+liar_char_lr,a. ,0.984,fake,style
+liar_char_lr, to ,0.965,fake,style
+liar_char_lr,t. ,0.955,fake,style
+liar_char_lr, ca,0.936,fake,topic
+liar_char_lr, car,0.931,fake,topic
+liar_char_lr,to ,0.803,fake,style
+liar_char_lr, no ,0.793,fake,style
+liar_char_lr,er ,0.786,fake,style
+liar_char_lr,old ,0.78,fake,topic
+liar_char_lr,ver ,0.776,fake,style
+liar_char_lr,ille,0.759,fake,topic
+liar_char_lr,care,0.748,fake,topic
+liar_char_lr,care ,0.745,fake,topic
+liar_char_lr,be ,0.743,fake,style
+liar_char_lr,ama,0.732,fake,topic
+liar_char_lr,lker ,0.73,fake,topic
+liar_char_lr,rep,0.725,fake,topic
+liar_char_lr, be ,0.718,fake,style
+liar_char_lr, bo,0.718,fake,style
+liar_char_lr,"."" ",-1.528,real,style
+liar_char_lr, he ,-1.243,real,style
+liar_char_lr,than,-1.089,real,style
+liar_char_lr,than ,-1.085,real,style
+liar_char_lr,han ,-1.059,real,style
+liar_char_lr, than,-1.017,real,style
+liar_char_lr, day,-1.008,real,style
+liar_char_lr, of ,-0.976,real,style
+liar_char_lr, of,-0.971,real,style
+liar_char_lr,han,-0.964,real,style
+liar_char_lr,of ,-0.949,real,style
+liar_char_lr,es ,-0.948,real,style
+liar_char_lr,st ,-0.91,real,style
+liar_char_lr,ime,-0.879,real,style
+liar_char_lr, cut,-0.869,real,style
+liar_char_lr,"e, ",-0.864,real,style
+liar_char_lr, he,-0.842,real,style
+liar_char_lr,ain ,-0.837,real,style
+liar_char_lr,can ,-0.833,real,style
+liar_char_lr,day,-0.819,real,style
+welfake_lr,Via,39.902,fake,source
+welfake_lr,/,33.231,fake,source
+welfake_lr,],33.043,fake,source
+welfake_lr,‘,24.264,fake,source
+welfake_lr,Featured,23.414,fake,source
+welfake_lr,via,23.316,fake,source
+welfake_lr,October,22.066,fake,topic
+welfake_lr,Share,22.003,fake,source
+welfake_lr,Photo,21.877,fake,source
+welfake_lr,t,20.135,fake,source
+welfake_lr,By,19.839,fake,style
+welfake_lr,s,19.533,fake,source
+welfake_lr,Of,19.348,fake,style
+welfake_lr,!,18.721,fake,style
+welfake_lr,Email,18.279,fake,source
+welfake_lr,Comment,17.991,fake,source
+welfake_lr,US,17.638,fake,style
+welfake_lr,BREAKING,17.605,fake,style
+welfake_lr,November,17.594,fake,topic
+welfake_lr,Advertisement,17.576,fake,source
+welfake_lr,Reuters,-69.072,real,source
+welfake_lr,[,-35.022,real,source
+welfake_lr,’,-31.196,real,source
+welfake_lr,Breitbart,-28.045,real,source
+welfake_lr,Follow,-25.551,real,source
+welfake_lr,said,-24.187,real,style
+welfake_lr,WASHINGTON,-21.751,real,source
+welfake_lr,',-18.036,real,source
+welfake_lr,Twitter,-16.633,real,source
+welfake_lr,But,-15.495,real,style
+welfake_lr,—,-15.352,real,source
+welfake_lr,on,-15.347,real,style
+welfake_lr,York,-13.723,real,source
+welfake_lr,Thursday,-13.091,real,topic
+welfake_lr,Monday,-11.838,real,topic
+welfake_lr,MOSCOW,-11.28,real,source
+welfake_lr,EDT,-10.748,real,source
+welfake_lr,”,-10.317,real,source
+welfake_lr,Factbox,-10.265,real,source
+welfake_lr,2017,-10.182,real,topic

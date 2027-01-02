@@ -71,6 +71,7 @@ Run all commands from the root of the repository.
 | `python -m src.static_embeddings` | MLP on averaged GloVe vectors (needs GloVe) |
 | `python -m src.robustness` | Typos, negation, paraphrase, source names removed |
 | `python -m src.explain_lime` | LIME on 10 LIAR statements, compared with the exact weights |
+| `jupyter notebook notebooks/03_xai_eli5.ipynb` | B3, ELI5: global weights, local explanations, TextExplainer on DistilBERT, metadata, cross-dataset, shortcut masking (about 4 minutes on a laptop; needs `models/liar_distilbert/`, not in git). Tables in `results/b3/` |
 | `python -m src.run_m2_experiments` | BiLSTM and DistilBERT suite (needs GloVe and a GPU; defaults to `--welfake-train 3000` for DistilBERT long-doc ablation, pass `--welfake-train 0` for the full split) |
 
 Scripts write outputs into `results/`.
@@ -130,3 +131,6 @@ Key findings:
 - On LIAR, text alone stays limited, with DistilBERT reaching `0.6422`.
 - LIME (10 LIAR statements, 5 seeds) finds `5.7 / 6` exact `coef * tfidf` words at `2,000` samples and keeps `4.9 / 5` top words (mean Jaccard `0.98`) vs `4.8 / 5` (Jaccard `0.96`) at `500` samples.
 - ELI5 `TextExplainer` contract check on `liar_distilbert` runs `200` perturbations in `0.08 s` with `score = 0.9822` and `mean_KL_divergence = 0.0127` (`0.31 s` with LIME).
+- ELI5 (B3): none of the 120 strongest linear features is about veracity. On WELFake, 27 of the top 40 are traces of the source, and removing the punctuation makes the Logistic Regression call 27% of the real articles fake.
+- The LIAR and WELFake weights are not related on their shared words (Spearman 0.01), which is consistent with the cross-dataset drop.
+- TextExplainer on DistilBERT is faithful but not stable: 2.2 of the top 5 features are kept over 5 seeds.
