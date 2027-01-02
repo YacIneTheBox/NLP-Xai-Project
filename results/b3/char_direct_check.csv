@@ -1,0 +1,5 @@
+test_row,truth,original,all lowercase,no punctuation,curly quotes -> straight
+569,fake,0.9996,0.9953,0.9978,0.9996
+4758,fake,0.9063,0.4052,0.9843,0.9001
+2699,real,0.0066,0.513,0.0082,0.0066
+2656,real,0.0167,0.354,0.8821,0.0184

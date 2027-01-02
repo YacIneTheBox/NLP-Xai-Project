@@ -1,0 +1,11 @@
+test_index,kind,truth,bert_p_fake,mean_KL,dummy_KL,score,majority,fidelity,surrogate top 5
+120,correct,fake,0.638,0.0136,0.0307,0.9491,0.9401,ok,"be, call, coons thought, 911, thought that"
+1044,correct,fake,0.832,0.009,0.026,0.9822,0.9815,ok,"slush, wand, police, matt, say"
+569,correct,real,0.27,0.0159,0.0447,0.8161,0.5657,ok,"you think, breathtaking, nothing, the department, passes through"
+563,correct,real,0.298,0.0162,0.0567,0.8372,0.6698,ok,"ronald reagan, ronald, to, than, came to"
+1197,confident error,fake,0.076,0.0197,0.0685,0.9158,0.9087,ok,"soldiers, 000, this is, 1, their lives"
+283,confident error,fake,0.117,0.0108,0.0508,0.9334,0.9222,ok,"americans, 15, health, a year, percent"
+720,confident error,fake,0.085,0.013,0.0489,0.9542,0.9573,ok,"since, below, governor, since i, while charlie"
+270,A6 error,fake,0.842,0.011,0.0267,0.9769,0.9792,ok,"obamacare, prying, i fail, eyeing, be"
+223,A6 error,real,0.768,0.0043,0.0162,1.0,0.9995,ok,"no, bank, said, these, i"
+774,A6 error,real,0.828,0.0064,0.0191,0.9872,0.9854,ok,"christians, when, talks, jews, it"

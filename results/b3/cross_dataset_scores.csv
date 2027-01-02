@@ -1,0 +1,5 @@
+trained on,tested on,macro-F1,predicted fake,really fake
+LIAR,LIAR,0.6001,0.3367,0.4334
+LIAR,WELFake,0.4867,0.1271,0.4489
+WELFake,LIAR,0.4613,0.7459,0.4334
+WELFake,WELFake,0.9831,0.4463,0.4489

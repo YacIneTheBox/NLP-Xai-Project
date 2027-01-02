@@ -1,0 +1,7 @@
+removed,macro-F1,predictions changed,real called fake,fake called real,characters removed,"macro-F1, same share of random words"
+nothing,0.9831,0.0,0.0129,0.0215,0.0,
+source names,0.9795,0.0061,0.0211,0.0194,0.0044,0.9832
+source names + website words,0.9733,0.0126,0.0284,0.024,0.0059,0.9829
+punctuation,0.8518,0.1492,0.267,0.0018,0.0331,0.9829
+capital letters (all lowercase),0.9349,0.0559,0.0523,0.079,0.0,
+all of them,0.6454,0.3363,0.6023,0.0104,0.0387,0.9827

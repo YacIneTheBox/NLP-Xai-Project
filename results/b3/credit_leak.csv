@@ -1,0 +1,6 @@
+counted statements of the speaker,rows (val + test),RF accuracy,majority class
+0,67,0.9701,0.9701
+1,381,0.9633,0.5249
+2-5,491,0.7149,0.5255
+6-20,514,0.6167,0.5798
+> 20,1114,0.6427,0.5323

@@ -1,0 +1,4 @@
+model,veracity,style,topic,source
+liar_char_lr,0,0.75,0.25,0.0
+liar_lr,0,0.5,0.5,0.0
+welfake_lr,0,0.2,0.125,0.675

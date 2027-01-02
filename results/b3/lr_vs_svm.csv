@@ -1,0 +1,9 @@
+data,side,top k,shared,only LR,only SVM
+LIAR,fake,20,0.95,muslim,china
+LIAR,real,20,1.0,,
+LIAR,fake,100,0.97,,
+LIAR,real,100,0.95,,
+WELFake,fake,20,0.9,BREAKING November,Print To
+WELFake,real,20,0.95,EDT,(
+WELFake,fake,100,0.93,,
+WELFake,real,100,0.9,,

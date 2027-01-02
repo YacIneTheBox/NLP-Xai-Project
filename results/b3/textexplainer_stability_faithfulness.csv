@@ -1,0 +1,11 @@
+test_index,kind,top5 kept over 5 seeds,words deleted,drop (top words),drop (random words),beats random
+120,correct,3,5,0.0142,-0.056,0.78
+1044,correct,4,5,0.1254,0.0057,0.96
+569,correct,2,9,0.2912,0.1667,0.88
+563,correct,3,9,0.4927,0.3538,0.86
+1197,confident error,1,7,0.1192,0.0588,0.94
+283,confident error,1,6,0.1649,0.0625,0.94
+720,confident error,1,10,0.1701,0.0318,1.0
+270,A6 error,2,5,0.336,-0.0159,1.0
+223,A6 error,3,5,0.25,0.0591,0.96
+774,A6 error,2,5,0.179,0.0181,1.0
